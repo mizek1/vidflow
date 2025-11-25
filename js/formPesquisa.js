@@ -4,23 +4,25 @@ formPesquisa.addEventListener('submit', (evento) => {
   evento.preventDefault();
 });
 
-const barraDePesquisa = document.querySelector(".pesquisar__input");
+const barraDePesquisa = document.querySelector('.pesquisar__input');
 
-barraDePesquisa.addEventListener("input", filtrarPesquisa);
+barraDePesquisa.addEventListener('input', filtrarPesquisa);
 
 function filtrarPesquisa() {
-  const videos = document.querySelectorAll(".videos__item");
+  const videos = document.querySelectorAll('.videos__item');
 
-  if (barraDePesquisa.value !== "") {
+  if (barraDePesquisa.value !== '') {
     for (const video of videos) {
-      let titulo = video.querySelector(".titulo-video").textContent.toLowerCase();
+      let titulo = video
+        .querySelector('.titulo-video')
+        .textContent.toLowerCase();
       let valorFiltro = barraDePesquisa.value.toLowerCase();
 
-      video.classList.toggle("escondido", !titulo.includes(valorFiltro));
+      video.classList.toggle('escondido', !titulo.includes(valorFiltro));
     }
   } else {
     for (const video of videos) {
-      video.classList.remove("escondido");
+      video.classList.remove('escondido');
     }
   }
 }

@@ -1,12 +1,12 @@
-const containerVideos = document.querySelector(".videos__container");
+const containerVideos = document.querySelector('.videos__container');
 
 async function buscarEMostrarVideos() {
   try {
-    const busca = await fetch("http://localhost:3000/videos");
+    const busca = await fetch('http://localhost:3000/videos');
     const videos = await busca.json();
 
     videos.forEach((video) => {
-      if (video.categoria === "") {
+      if (video.categoria === '') {
         throw new Error('Vídeo não tem categoria');
       }
       containerVideos.innerHTML += `
@@ -24,9 +24,9 @@ async function buscarEMostrarVideos() {
             </div>
         </li>
       `;
-    })
+    });
   } catch (error) {
-    containerVideos.innerHTML = `<p> Houve um erro ao carregar os vídeos: ${error}</p>`
+    containerVideos.innerHTML = `<p> Houve um erro ao carregar os vídeos: ${error}</p>`;
   }
 }
 

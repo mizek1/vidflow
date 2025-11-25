@@ -1,12 +1,14 @@
-const canaisExtras = document.querySelectorAll(".menu__canal.escondido");
+const canaisExtras = document.querySelectorAll('.menu__canal.escondido');
 
-const botaoExpandirCanais = document.querySelector(".menu__botao-expandir-canais");
+const botaoExpandirCanais = document.querySelector(
+  '.menu__botao-expandir-canais'
+);
 
 let canaisEstaoExpandidos = false;
 
-botaoExpandirCanais.addEventListener("click", () => {
+botaoExpandirCanais.addEventListener('click', () => {
   canaisExtras.forEach((canal) => {
-    canal.classList.toggle("escondido");
+    canal.classList.toggle('escondido');
   });
 
   if (!canaisEstaoExpandidos) {
